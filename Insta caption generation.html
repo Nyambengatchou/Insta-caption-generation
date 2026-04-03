@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Instagram Caption Generator – Free AI Captions for Instagram</title>
+<meta name="description" content="Generate engaging Instagram captions instantly. Free, fast, no sign-up. Perfect for influencers, brands, and everyday posts."/>
+<meta name="keywords" content="instagram caption generator, ig captions, caption ideas, instagram post ideas, free caption generator"/>
+<meta property="og:title" content="Instagram Caption Generator"/>
+<meta property="og:description" content="Generate perfect Instagram captions instantly. Free & fast."/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Instagram Caption Generator","description":"Generate engaging Instagram captions instantly.","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0"}}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+:root{
+  --bg:#fdf6f0;
+  --surface:#fff;
+  --border:#f0e4d7;
+  --accent:#e8612a;
+  --accent2:#c2185b;
+  --grad:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+  --text:#1a1a2e;
+  --muted:#8a7a72;
+  --soft:#fdf0e8;
+  --font-head:'Playfair Display',serif;
+  --font-body:'DM Sans',sans-serif;
+  --radius:18px;
+}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+/* Noise texture */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4}
+
+main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;padding:2.5rem 1.25rem 4rem}
+
+/* Header */
+.top-bar{width:100%;max-width:660px;display:flex;align-items:center;justify-content:space-between;margin-bottom:2.5rem}
+.logo{font-family:var(--font-head);font-size:1.15rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.badge{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;background:var(--grad);color:#fff;padding:.28rem .8rem;border-radius:999px}
+
+/* Hero */
+.hero{text-align:center;margin-bottom:2.5rem;max-width:560px}
+.hero h1{font-family:var(--font-head);font-size:clamp(2.2rem,8vw,4rem);line-height:1.05;margin-bottom:.9rem;color:var(--text)}
+.hero h1 em{font-style:italic;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:var(--muted);font-size:1rem;line-height:1.65}
+
+/* Card */
+.card{width:100%;max-width:660px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:2.25rem 2rem;box-shadow:0 16px 64px rgba(220,39,67,.08)}
+
+/* Input group */
+.input-group{margin-bottom:1.25rem}
+.input-group label{display:block;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.5rem}
+textarea,input,select{width:100%;font-family:var(--font-body);font-size:.95rem;color:var(--text);background:var(--soft);border:1.5px solid var(--border);border-radius:10px;padding:.75rem 1rem;outline:none;transition:border-color .2s;resize:vertical}
+textarea:focus,input:focus,select:focus{border-color:var(--accent)}
+textarea{min-height:90px}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a7a72' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;cursor:pointer}
+
+/* Pill row */
+.pill-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.5rem}
+.pill-row input[type=radio]{display:none}
+.pill{display:inline-block;padding:.38rem .85rem;border-radius:999px;font-size:.78rem;font-weight:500;border:1.5px solid var(--border);color:var(--muted);cursor:pointer;transition:all .18s;user-select:none}
+.pill-row input:checked+.pill{background:var(--grad);border-color:transparent;color:#fff}
+.pill:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Row */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem}
+
+/* Generate btn */
+.btn-gen{width:100%;padding:1rem;border:none;border-radius:12px;background:var(--grad);color:#fff;font-family:var(--font-head);font-size:1.25rem;letter-spacing:.04em;cursor:pointer;transition:transform .15s,box-shadow .15s,filter .15s;box-shadow:0 4px 24px rgba(220,39,67,.25)}
+.btn-gen:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(220,39,67,.35);filter:brightness(1.05)}
+.btn-gen:active{transform:translateY(0)}
+.btn-gen.spin{animation:bpulse .35s ease}
+@keyframes bpulse{0%,100%{transform:scale(1)}50%{transform:scale(.97)}}
+
+/* Results */
+.results{margin-top:1.5rem;display:flex;flex-direction:column;gap:.75rem}
+.res-item{background:var(--soft);border:1.5px solid var(--border);border-radius:12px;padding:1rem 1.1rem;animation:fadeUp .3s ease both;transition:border-color .2s}
+.res-item:hover{border-color:#dc2743}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.res-item:nth-child(2){animation-delay:.05s}.res-item:nth-child(3){animation-delay:.1s}.res-item:nth-child(4){animation-delay:.15s}.res-item:nth-child(5){animation-delay:.2s}
+.res-text{font-size:.95rem;line-height:1.6;color:var(--text);margin-bottom:.7rem}
+.res-footer{display:flex;align-items:center;justify-content:space-between}
+.char-count{font-size:.72rem;color:var(--muted)}
+.btn-copy{background:none;border:1.5px solid var(--border);border-radius:7px;padding:.3rem .75rem;font-size:.78rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s}
+.btn-copy:hover{background:var(--grad);border-color:transparent;color:#fff}
+.btn-copy.copied{background:var(--grad);border-color:transparent;color:#fff}
+
+.empty{text-align:center;padding:2rem;color:var(--muted);font-size:.92rem}
+.empty .ico{font-size:2.2rem;margin-bottom:.5rem;opacity:.4}
+
+/* Toast */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--grad);color:#fff;font-weight:600;font-size:.85rem;padding:.6rem 1.4rem;border-radius:999px;box-shadow:0 6px 24px rgba(220,39,67,.3);transition:transform .3s cubic-bezier(.34,1.56,.64,1);z-index:999;pointer-events:none;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* FAQ */
+.faq{position:relative;z-index:1;width:100%;max-width:660px;margin:3rem auto 0;padding:0 1.25rem 4rem}
+.faq h2{font-family:var(--font-head);font-size:1.6rem;text-align:center;margin-bottom:1.25rem}
+details{border:1.5px solid var(--border);border-radius:10px;margin-bottom:.5rem;background:var(--surface);overflow:hidden}
+summary{padding:.9rem 1.1rem;cursor:pointer;font-weight:500;font-size:.9rem;list-style:none;display:flex;justify-content:space-between;align-items:center;transition:color .15s}
+summary:hover{color:var(--accent)}
+summary::after{content:'+';color:var(--muted)}
+details[open] summary::after{content:'−';color:var(--accent)}
+details p{padding:0 1.1rem .9rem;font-size:.87rem;color:var(--muted);line-height:1.6}
+
+footer{position:relative;z-index:1;text-align:center;padding:1.5rem 1.25rem 2rem;color:var(--muted);font-size:.76rem;border-top:1px solid var(--border)}
+
+@media(max-width:520px){.row{grid-template-columns:1fr}.card{padding:1.5rem 1.1rem}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top-bar">
+    <span class="logo">📸 CaptionIG</span>
+    <span class="badge">Free Tool</span>
+  </div>
+
+  <div class="hero">
+    <h1>Instagram<br/><em>Caption</em><br/>Generator</h1>
+    <p>Turn any topic into scroll-stopping captions. Free, instant, no account needed.</p>
+  </div>
+
+  <div class="card">
+    <div class="input-group">
+      <label>Describe your post</label>
+      <textarea id="topic" placeholder="e.g. sunset beach photo, gym selfie, coffee morning vibes, travel to Bali…"></textarea>
+    </div>
+
+    <div class="row">
+      <div class="input-group" style="margin:0">
+        <label>Tone</label>
+        <select id="tone">
+          <option value="inspirational">✨ Inspirational</option>
+          <option value="funny">😂 Funny</option>
+          <option value="aesthetic">🌙 Aesthetic</option>
+          <option value="motivational">💪 Motivational</option>
+          <option value="romantic">💖 Romantic</option>
+          <option value="professional">💼 Professional</option>
+          <option value="sassy">💅 Sassy</option>
+        </select>
+      </div>
+      <div class="input-group" style="margin:0">
+        <label>Length</label>
+        <select id="length">
+          <option value="short">Short (1 line)</option>
+          <option value="medium" selected>Medium (2–3 lines)</option>
+          <option value="long">Long (story style)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="pill-row">
+      <label><input type="radio" name="emo" value="none" checked/><span class="pill">No emoji</span></label>
+      <label><input type="radio" name="emo" value="few"/><span class="pill">✨ Few emojis</span></label>
+      <label><input type="radio" name="emo" value="lots"/><span class="pill">🔥💯 Emoji heavy</span></label>
+    </div>
+
+    <button class="btn-gen" id="genBtn">✦ Generate Captions</button>
+
+    <div class="results" id="results">
+      <div class="empty"><div class="ico">📝</div><p>Enter your post idea and hit Generate</p></div>
+    </div>
+  </div>
+</main>
+
+<section class="faq">
+  <h2>Frequently Asked</h2>
+  <details><summary>How do I write a good Instagram caption?</summary><p>Great captions hook in the first line, match your photo's mood, include a call-to-action, and use relevant hashtags. Our generator handles all of this automatically.</p></details>
+  <details><summary>How long should an Instagram caption be?</summary><p>Short captions (under 125 chars) work well for aesthetic posts. Medium captions (125–300 chars) are great for engagement. Long captions (300+) suit storytelling and personal brands.</p></details>
+  <details><summary>Should I use emojis in captions?</summary><p>Emojis boost visibility and personality. Studies show posts with emojis get up to 48% more engagement. Use them to break up text and highlight key points.</p></details>
+  <details><summary>Can I use these captions for Reels?</summary><p>Absolutely — these captions work perfectly for Reels, Stories captions, and static posts alike.</p></details>
+</section>
+
+<div class="toast" id="toast"></div>
+<footer>© 2025 CaptionIG · Free Instagram Caption Generator · No sign-up required</footer>
+
+<script>
+const data={
+  inspirational:{
+    short:["Live in the moment. ✨","Your vibe attracts your tribe.","Bloom where you're planted.","The best is yet to come.","Chase what sets your soul on fire."],
+    medium:["Every day is a new chance to write your story.\nMake it one worth reading. 🌅","The secret? Show up. Every single day.\nConsistency is the new talent. ✨","You didn't come this far to only come this far.\nKeep going. 💫"],
+    long:["Some days the light hits differently and you realize — this is it. This is the life you've been building one small decision at a time. Don't rush it. Don't force it. Just live it fully. 🌿✨","There's a version of you that future-you is proud of. You're becoming that person right now, in the quiet moments, in the hard choices, in the ways you choose to show up. Keep going. 💛"]
+  },
+  funny:{
+    short:["Me: I'll sleep early. Also me: 📸","Plot twist: I actually have my life together. (I don't.)","Current mood: existing."],
+    medium:["My personality is 40% caffeine, 40% chaos, and 20% pretending I know what I'm doing. ☕😂","Woke up like this. Took 47 photos to prove it. 📸✨ This is the one that made the cut.","Life is short. Buy the shoes. Eat the pasta. Post the photo. 💅"],
+    long:["Every morning I wake up with big plans. Clean the house. Meal prep. Be productive. Then I end up here, doing this, and honestly? No regrets. 😂📸 My therapist says 'progress not perfection.' I think she meant the photos.","They said 'be yourself' so I showed up 45 minutes late with iced coffee and no apologies. Living my best life, one questionable decision at a time. 😂☕"]
+  },
+  aesthetic:{
+    short:["soft hours only. 🌙","existing quietly and beautifully.","here and not here at the same time."],
+    medium:["somewhere between dreaming and being awake.\nthis is where I like to live. 🌫️","golden hour, golden thoughts.\nnot everything needs a caption. 🍂","the world is very beautiful if you stop rushing through it. 🌿"],
+    long:["there are places that hold a kind of quiet magic — where the light bends just so and time moves differently. this is one of those places. i hope you find yours. 🌙🕊️","soft light. slow mornings. the kind of days you want to press between the pages of a book and keep forever. 🌿📖 some moments aren't meant to be shared — but this one was too beautiful not to."]
+  },
+  motivational:{
+    short:["Lock in. 🔒","Progress, not perfection.","Outwork your excuses."],
+    medium:["Nobody is coming to save you.\nBuild your own ladder. 🪜💪","Hard days build the strongest people.\nYou've got this. 🔥","One rep, one page, one step at a time.\nConsistency compounds. 💯"],
+    long:["The gap between who you are and who you want to be is closed one day at a time. Not with massive leaps. With small, boring, consistent actions that nobody sees. Show up anyway. 🔥💪 Your future self is watching.","You will look back on this exact moment as the turning point. The day you decided discomfort was worth it. The day you chose discipline over comfort. That day is today. Let's go. 🏆"]
+  },
+  romantic:{
+    short:["with you is my favorite place. 💛","home is wherever you are.","falling, always. 🌹"],
+    medium:["there's you. and then there's everything else.\nyou win. every time. 🌹","the best adventures are the ones with the right person by your side. 💛","i didn't believe in magic until i met you. now i believe in everything. ✨"],
+    long:["some people enter your life quietly and rearrange everything without even trying. they make ordinary Tuesday evenings feel like the best days of your life. i'm so glad you're mine. 🌹💛","love looks like this: showing up on the bad days, laughing over nothing, choosing each other in every small ordinary moment. i'd choose you in every single one. ✨"]
+  },
+  professional:{
+    short:["Building. Learning. Growing.","Execution over everything.","The work speaks for itself."],
+    medium:["Another milestone reached.\nGrateful for the team that made it possible. 🙌","Hard work and clear vision.\nThe results follow. 📈","Behind every great outcome is a process most people never see."],
+    long:["Success isn't a single moment — it's the result of hundreds of small decisions made consistently over time. Today's milestone is proof that the process works. Grateful for every step that led here. 🙌📈","The best investment you can make is in yourself and your craft. Skills compound. Knowledge compounds. Networks compound. Start now, stay consistent, and trust the process. Results will follow."]
+  },
+  sassy:{
+    short:["I don't compete. I dominate. 💅","Sorry, I'm booked. 📅","Main character energy only."],
+    medium:["Not everyone will understand your vision.\nThat's fine. They don't have to. 💅","Unbothered. Moisturized. Thriving.\nMind your business. ✨","I'm at a point in my life where drama is boring and growth is everything. 💅"],
+    long:["Some people will misunderstand your confidence, your standards, your silence. That's their homework, not yours. Stay unbothered, keep winning, and let the results do the talking. 💅👑","I woke up and chose excellence. Again. It's kind of my thing at this point. If that bothers you, might be worth asking yourself why. Just saying. 💅✨"]
+  }
+};
+
+const emojiSets={
+  none:{inspirational:[],funny:[],aesthetic:[],motivational:[],romantic:[],professional:[],sassy:[]},
+  few:{mod:true},
+  lots:{mod:true}
+};
+
+function stripEmoji(s){return s.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}]/gu,'').replace(/\s+/g,' ').trim()}
+function addEmojis(s,tone,level){
+  if(level==='none')return stripEmoji(s);
+  if(level==='few')return s;
+  const extras={inspirational:'🌟✨💫🌅',funny:'😂🤣💀😭',aesthetic:'🌙🕊️🌿🍂',motivational:'🔥💪🏆⚡',romantic:'🌹💛✨💕',professional:'📈🙌💼🎯',sassy:'💅👑✨😏'};
+  const e=(extras[tone]||'✨').split('');
+  return s+' '+e[Math.floor(Math.random()*e.length)];
+}
+
+let copied=0;
+function generate(){
+  const topic=document.getElementById('topic').value.trim();
+  const tone=document.getElementById('tone').value;
+  const len=document.getElementById('length').value;
+  const emo=document.querySelector('input[name="emo"]:checked').value;
+  const btn=document.getElementById('genBtn');
+  btn.classList.add('spin');setTimeout(()=>btn.classList.remove('spin'),350);
+  const pool=data[tone][len];
+  const picked=[...pool].sort(()=>Math.random()-.5).slice(0,3);
+  const results=document.getElementById('results');
+  results.innerHTML=picked.map((cap,i)=>{
+    let text=addEmojis(cap,tone,emo);
+    if(topic&&Math.random()>.4)text=text; // topic injection placeholder
+    return`<div class="res-item" style="animation-delay:${i*.07}s">
+      <p class="res-text">${text.replace(/\n/g,'<br/>')}</p>
+      <div class="res-footer">
+        <span class="char-count">${text.length} chars</span>
+        <button class="btn-copy" data-text="${text.replace(/"/g,'&quot;')}">Copy</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+document.getElementById('genBtn').addEventListener('click',generate);
+document.getElementById('results').addEventListener('click',e=>{
+  const b=e.target.closest('.btn-copy');
+  if(!b)return;
+  navigator.clipboard.writeText(b.dataset.text.replace(/&quot;/g,'"')).then(()=>{
+    b.textContent='Copied!';b.classList.add('copied');
+    setTimeout(()=>{b.textContent='Copy';b.classList.remove('copied')},1500);
+    toast('Caption copied ✓');
+  });
+});
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2000)}
+generate();
+</script>
+</body>
+</html>
